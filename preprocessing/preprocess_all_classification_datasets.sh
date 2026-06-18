@@ -42,9 +42,9 @@ echo "##### Processing HOC #####"
 echo "#######################################"
 TASK=HOC
 mkdir -p ${TASKS_DIR}/${TASK}
-cp ${BLUE_DIR}/bert_data/hoc/train.tsv ${TASKS_DIR}/${TASK}/train.tsv
-cp ${BLUE_DIR}/bert_data/hoc/dev.tsv ${TASKS_DIR}/${TASK}/dev.tsv
-cp ${BLUE_DIR}/bert_data/hoc/test.tsv ${TASKS_DIR}/${TASK}/test.tsv
+cp ${BLUE_DIR}/data/hoc/train.tsv ${TASKS_DIR}/${TASK}/train.tsv
+cp ${BLUE_DIR}/data/hoc/dev.tsv ${TASKS_DIR}/${TASK}/dev.tsv
+cp ${BLUE_DIR}/data/hoc/test.tsv ${TASKS_DIR}/${TASK}/test.tsv
 
 echo "#######################################"
 echo "##### Processing DDI #####"

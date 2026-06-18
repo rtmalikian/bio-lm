@@ -267,6 +267,17 @@ def train(args, train_dataset, model, tokenizer):
             train_iterator.close()
             break
 
+    # Always save the final model after training completes, even if
+    # save_steps > total training steps (issue #9).
+    if args.local_rank in [-1, 0]:
+        model_to_save = model.module if hasattr(model, "module") else model
+        model_to_save.save_pretrained(args.output_dir)
+        tokenizer.save_pretrained(args.output_dir)
+        logger.info("Saving final model checkpoint to %s", args.output_dir)
+        torch.save(optimizer.state_dict(), os.path.join(args.output_dir, "optimizer.pt"))
+        torch.save(scheduler.state_dict(), os.path.join(args.output_dir, "scheduler.pt"))
+        logger.info("Saving final optimizer and scheduler states to %s", args.output_dir)
+
     return global_step, tr_loss / global_step
 
 
